@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книжный каталог — практическая работа №7</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p>Практическая работа №7 · Бондаренко Максим</p>
+        <h1>Книжный каталог</h1>
+      </div>
+      <button id="theme-toggle" type="button" aria-pressed="false">Тёмная тема</button>
+    </header>
+
+    <section aria-labelledby="weather-heading">
+      <h2 id="weather-heading">Погода в Москве</h2>
+      <p id="weather-status" class="data-status" role="status">Загрузка…</p>
+      <dl id="weather-values" class="weather-values" hidden>
+        <div>
+          <dt>Температура</dt>
+          <dd id="temperature"></dd>
+        </div>
+        <div>
+          <dt>Влажность</dt>
+          <dd id="humidity"></dd>
+        </div>
+        <div>
+          <dt>Ветер</dt>
+          <dd id="wind"></dd>
+        </div>
+      </dl>
+      <a class="source" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Данные Open-Meteo</a>
+    </section>
+
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Книги</h2>
+      <label for="book-search">Поиск по названию</label>
+      <input id="book-search" type="search" placeholder="Например, Дюна" disabled>
+      <label class="checkbox-label" for="favorites-only">
+        <input id="favorites-only" type="checkbox" disabled>
+        Только избранное
+      </label>
+      <p id="results" class="data-status" role="status">Загрузка…</p>
+      <div id="book-list" class="book-list"></div>
+      <button id="show-more" type="button" aria-controls="book-list" hidden>Показать ещё</button>
+    </section>
+
+    <section aria-labelledby="feedback-heading">
+      <h2 id="feedback-heading">Обратная связь</h2>
+      <form id="feedback-form" novalidate>
+        <label for="feedback-name">Имя</label>
+        <input id="feedback-name" name="name" autocomplete="given-name" aria-describedby="name-error" data-required="Введите имя." required>
+        <p id="name-error" class="error"></p>
+
+        <label for="feedback-email">Email</label>
+        <input id="feedback-email" name="email" type="email" autocomplete="email" aria-describedby="email-error" data-required="Введите email." required>
+        <p id="email-error" class="error"></p>
+
+        <label for="feedback-message">Сообщение</label>
+        <textarea id="feedback-message" name="message" rows="4" aria-describedby="message-error" data-required="Напишите сообщение." required></textarea>
+        <p id="message-error" class="error"></p>
+
+        <button type="submit">Проверить форму</button>
+        <p id="feedback-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

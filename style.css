@@ -1,0 +1,75 @@
+body {
+  color-scheme: light;
+  --background: #f3f5f8;
+  --surface: #fff;
+  --text: #222b38;
+  --muted: #536176;
+  --border: #c4ccd7;
+  --accent: #354c9b;
+  --accent-bg: #e8edff;
+  --error: #9e2b2b;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body.dark-theme {
+  color-scheme: dark;
+  --background: #171a22;
+  --surface: #232836;
+  --text: #f3f5fa;
+  --muted: #b7c1d3;
+  --border: #626e83;
+  --accent: #b7c7ff;
+  --accent-bg: #303e69;
+  --error: #ffb1ab;
+}
+
+* { box-sizing: border-box; }
+main { max-width: 800px; margin: auto; padding: 28px 16px 40px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+header p, article p { margin: 0; color: var(--muted); font-size: .9rem; }
+h1 { margin: 4px 0 0; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+h2 { margin: 0 0 12px; }
+section { margin-top: 24px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+
+label { display: block; margin-bottom: 5px; font-weight: 600; }
+button, input, textarea { font: inherit; }
+button, input:not([type="checkbox"]), textarea {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+}
+input:not([type="checkbox"]), textarea { width: 100%; }
+textarea { display: block; resize: vertical; }
+button { cursor: pointer; }
+button:hover, button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-bg); }
+:is(button, input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.checkbox-label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin: 3px 0 0; cursor: pointer; }
+#results { margin: 0 0 10px; color: var(--muted); }
+.book-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+article { position: relative; padding: 12px 64px 12px 12px; border: 1px solid var(--border); border-radius: 6px; }
+h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }
+.favorite { position: absolute; top: 8px; right: 8px; width: 44px; padding: 0; color: var(--accent); font-size: 1.4rem; }
+#show-more { margin-top: 12px; }
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); }
+.error { margin: 4px 0 12px; color: var(--error); font-size: .875rem; }
+#feedback-status { margin: 8px 0 0; color: var(--accent); }
+
+@media (max-width: 540px) {
+  .book-list { grid-template-columns: 1fr; }
+}
+
+[hidden] { display: none !important; }
+.data-status { margin: 0 0 10px; color: var(--muted); }
+.data-status.error-state { color: var(--error); }
+.weather-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+.weather-values div { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; }
+.weather-values dt { color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
+.weather-values dd { margin: 2px 0 0; font-weight: 700; }
+.source { color: var(--accent); font-size: .875rem; }
